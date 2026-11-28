@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Printable Desk QR Code Badges — 30 Lab Desks</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+            padding: 20px;
+        }
+        .no-print-bar {
+            background: #1e293b;
+            color: #fff;
+            padding: 16px 24px;
+            border-radius: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.4);
+            border: 1px solid #334155;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .mode-toggles {
+            display: flex;
+            gap: 10px;
+            background: #0f172a;
+            padding: 4px;
+            border-radius: 10px;
+            border: 1px solid #334155;
+        }
+        .toggle-btn {
+            background: transparent;
+            color: #94a3b8;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .toggle-btn.active {
+            background: #3b82f6;
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(59,130,246,0.4);
+        }
+        .btn-print {
+            background: #10b981;
+            color: #fff;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(16,185,129,0.4);
+            transition: background 0.2s;
+        }
+        .btn-print:hover { background: #059669; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .grid.dual-grid {
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+        }
+
+        .qr-card {
+            background: #ffffff;
+            color: #0f172a;
+            border: 2px dashed #475569;
+            border-radius: 14px;
+            padding: 16px 14px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            page-break-inside: avoid;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-bottom: 8px;
+        }
+        .lab-tag {
+            font-size: 0.65rem;
+            font-weight: 800;
+            color: #475569;
+            letter-spacing: 0.05em;
+        }
+        .seat-badge {
+            background: #0f172a;
+            color: #38bdf8;
+            font-size: 0.9rem;
+            font-weight: 800;
+            padding: 3px 12px;
+            border-radius: 9999px;
+        }
+        .universal-pill {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            margin: 4px auto 8px;
+            display: inline-block;
+        }
+        .qr-img-wrap img {
+            width: 175px;
+            height: 175px;
+            display: block;
+            margin: 6px auto;
+        }
+        .instructions {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 8px 10px;
+            margin: 8px 0;
+            font-size: 0.74rem;
+            text-align: left;
+            line-height: 1.45;
+            color: #334155;
+        }
+        .instructions .step {
+            margin-bottom: 3px;
+        }
+        .desk-url {
+            font-size: 0.62rem;
+            font-family: monospace;
+            color: #64748b;
+            word-break: break-all;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 4px;
+        }
+
+        @media print {
+            body { background: #fff !important; padding: 0 !important; color: #000; }
+            .no-print-bar { display: none !important; }
+            .grid {
+                display: grid !important;
+                grid-template-columns: repeat(3, 1fr) !important;
+                gap: 12px !important;
+            }
+            .qr-card {
+                border: 1.5px dashed #475569 !important;
+                box-shadow: none !important;
+                padding: 10px 8px !important;
+            }
+            .qr-img-wrap img {
+                width: 140px !important;
+                height: 140px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="no-print-bar">
+        <div>
+            <h1 style="font-size: 1.25rem; margin-bottom: 4px; display: flex; align-items: center; gap: 8px;">
+                🖨 Printable Desk QR Code Badges (30 Desks)
+            </h1>
+            <p style="font-size: 0.82rem; color: #94a3b8;">
+                ⚡ <strong>1 Single QR Code Per Desk</strong> — Scannable on <strong>College Wi-Fi</strong> AND <strong>4G/5G Mobile Data</strong>: 
+                <code style="color:#38bdf8;">https://component-dare-waiver-jennifer.trycloudflare.com</code>
+            </p>
+        </div>
+
+        <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+            <button class="btn-print" onclick="window.print()">🖨 Print Badges (Ctrl + P)</button>
+        </div>
+    </div>
+
+    <!-- 1 Single Universal QR Grid -->
+    <div id="viewUniversal" class="grid">
+        
+            <div class="qr-card">
+                <div class="card-header">
+                    <span class="lab-tag">NETWORKS LAB &bull; DESK TELEMETRY</span>
+                    <span class="seat-badge">DESK A1</span>
+                </div>
+                
+                <div class="universal-pill">
+                    ⚡ 1 QR CODE FOR BOTH WI-FI &amp; 4G/5G
+                </div>
+
+                <div class="qr-img-wrap">
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAFoCAIAAAD1h/aCAAAIdElEQVR4nO3dwW0jRxBAUclwADw6B+cfinPwkRnQB5/HwDe6Ud2r985akprlfsxiCtXfn8/nC6D4Lf00gHAA/4c7DiATDiATDiATDiATDiATDiATDiATDiATDiATDiATDiATDiATDiD7vf6B1x9/ft3g/fdf6fPXn59631U/v9vuz7Pqe7j7+rwu//fyxB0HkAkHkAkHkAkHkAkHkAkHkAkHsH+O48lp8wK7P+equY+p19993XZ/H3bPs9x+fZ6s+v644wAy4QAy4QAy4QAy4QAy4QAy4QDm5jhu35tQ7d7TccteidPmWab2qqxyy/fBHQeQCQeQCQeQCQeQCQeQCQeQCQdw3hzHaW55nl9NfZ5b9o+scto80RR3HEAmHEAmHEAmHEAmHEAmHEAmHED24+Y4qtvP11h1zkh9/Vt+39PmRG7hjgPIhAPIhAPIhAPIhAPIhAPIhAM4b47jlv0Fv+r5Hat+r1XvO/U69Xruvj63/3txxwFkwgFkwgFkwgFkwgFkwgFkwgHMzXHYazA7JzL189Vpn3/q+rwu3wPijgPIhAPIhAPIhAPIhAPIhAPIhAPIvj+fz9dPcto5I1N2zx1MzUHs3pPCv9xxAJlwAJlwAJlwAJlwAJlwAJlwAPv3cdyyr2HV+97+nP+0vRurTJ3bctqcznvz/MsTdxxAJhxAJhxAJhxAJhxAJhxAJhzA/jmO3edTrPo8p5naE7Hquf1p+zKmvre3zH28Nr+vOw4gEw4gEw4gEw4gEw4gEw4gEw5g/xzHE3sf/tvUeSJT56fsfv3d+0Se7H7f9+bXWTXf4Y4DyIQDyIQDyIQDyIQDyIQDyIQDyL4/n8/XTlN7N255zj8131Ff57Q9I9Xt+0FO20fjjgPIhAPIhAPIhAPIhAPIhAPIhAM4b47jydRz8ie3nAsz9Zz/lr+v3e972tzQ1PfEHQeQCQeQCQeQCQeQCQeQCQeQCQcwd65KNbWfYrdVcx+nXYfT9mVMzV+sup6vofNlnKsCjPFfFSATDiATDiATDiATDiATDmBuH8ct55hMvU51y+c/bZ7ilv0Xq0x9T9xxAJlwAJlwAJlwAJlwAJlwAJlwAPvnOKaet+/eOzA1b/LktN9ran/Eqs9z+7zMk6m5FXccQCYcQCYcQCYcQCYcQCYcQCYcwP5zVU6bd9i9B2H33ofd51/cft2m5iam9n28h+YyKnccQCYcQCYcQCYcQCYcQCYcQCYcwNy5Kk9O24tx+36HqZ9/MvW+1S37QU47v+aJOw4gEw4gEw4gEw4gEw4gEw4gEw5g/z6O0/Y47J6/+GnP56fmaE6bf9n9vrecp/PEHQeQCQeQCQeQCQeQCQeQCQeQCQewfx/H7XsWftrrr3rf067D1HV78r5kv8mq+Q53HEAmHEAmHEAmHEAmHEAmHEAmHMD+fRyrngOfdm7Iqr0V9bn97uftT69/2pzIqut22ud/HzZvsoo7DiATDiATDiATDiATDiATDiATDmD/Po7qtPMgbnH7dZuax6l2X7fXJftB6nVwxwFkwgFkwgFkwgFkwgFkwgFkwgHs38ex+5yIVe972rkYT1bNL0zt9VjllnNbnryGvidT3HEAmXAAmXAAmXAAmXAAmXAAmXAA+/dxTM1xrHr9qXMuTntuv3tuZffruJ6ze1jccQCZcACZcACZcACZcACZcACZcAD793Hstvv5/NR8x2nna6xy2rxJ/X1Xfd9em/ehrOJcFWCM/6oAmXAAwgHs544DyIQDyIQDOG+OY/c+hann5FPzEVPXbWqPydSczmnX5z10/Z+44wAy4QAy4QAy4QAy4QAy4QAy4QDu2cdRn59PPSefmis57bn97fMRt+xDeR12btETdxxAJhxAJhxAJhxAJhxAJhxAJhzA/jmO3c/tV8131NevTpsrmXLLuTbV1Pveso/GHQeQCQeQCQeQCQeQCQeQCQeQCQeQfX8+n6P2Mpw2ZzG1T+H2uYPT5lB2zxndch1WcccBZMIBZMIBZMIBZMIBZMIBZMIBzJ2rsnuOYGrvRrV7LmP3XMDu15+aA9p93s0t38NV18cdB5AJB5AJB5AJB5AJB5AJB5AJBzB3rsqTp+fGu/d07P6c9X2n9jis+jy7/752zzv8qvs4XkNzIu44gEw4gEw4gEw4gEw4gEw4gEw4gLl9HNVp8xpT57xUU/MOq0zNTayaJ9r9PXlt/jyrvofuOIBMOIBMOIBMOIBMOIBMOIBMOIDs+/P5pD9w+5zF7eeGrHrfynX+f9dht6l/F+44gEw4gEw4gEw4gEw4gEw4gEw4gPPOVdn9+qftdzjteq5y2lzJqvdd9Tnfm+dlTvueuOMAMuEAMuEAMuEAMuEAMuEAMuEA9s9xnLaP4LR5k1Xnd+yeN9k9/7L7dZ5MnTPyZGrfyu75I3ccQCYcQCYcQCYcQCYcQCYcQCYcwP45jidT+wJ+1f0aU/Md1Wl7KOrvNTVXUtnHAVzPf1WATDiATDiATDiATDgA4QAumuN4csu8wJSpPRFTeytOm5u4Zc/I67DzVvxXBciEA8iEA8iEA8iEA8iEA8iEAzhvjuM0U+eh1PMvnkydx1Ff/8nU698yT/Q+7Po/cccBZMIBZMIBZMIBZMIBZMIBZMIBZD9ujmO3qTmC0/aMnLa3orplXuY99DruOIBMOIBMOIBMOIBMOIBMOIBMOIDz5jimzn2opp6H794Pcsv5Jqvccr7J6/Lza9xxAJlwAJlwAJlwAJlwAJlwAJlwAHNzHD9tH8Tu81Cm5jt+mt3X5xW/b7fM17jjADLhADLhADLhADLhADLhADLhALLvz+fT/xTwo7njADLhADLhADLhADLhADLhADLhADLhADLhADLhADLhADLhADLhADLhADLhAL6qfwBSHorJaFG/lwAAAABJRU5ErkJggg==" alt="Universal QR A1">
+                </div>
+
+                <div class="instructions">
+                    <div class="step"><strong>1. Connect:</strong> Use College Wi-Fi or Mobile Data (4G/5G)</div>
+                    <div class="step"><strong>2. Scan:</strong> Scan this single QR code with camera</div>
+                    <div class="step"><strong>3. Focus:</strong> Enter Hall Ticket &amp; keep screen active</div>
+                </div>
+
+                <div class="desk-url">https://component-dare-waiver-jennifer.trycloudflare.com/lab_tracker/student.php?seat_id=A1</div>
+            </div>
+            
+            <div class="qr-card">
+                <div class="card-header">
+                    <span class="lab-tag">NETWORKS LAB &bull; DESK TELEMETRY</span>
+                    <span class="seat-badge">DESK A2</span>
+                </div>
+                
+                <div class="universal-pill">
+                    ⚡ 1 QR CODE FOR BOTH WI-FI &amp; 4G/5G
+                </div>
+
+                <div class="qr-img-wrap">
+                    <img src="data:image/png;base64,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" alt="Universal QR A2">
+                </div>
+
+                <div class="instructions">
+                    <div class="step"><strong>1. Connect:</strong> Use College Wi-Fi or Mobile Data (4G/5G)</div>
+                    <div class="step"><strong>2. Scan:</strong> Scan this single QR code with camera</div>
+                    <div class="step"><strong>3. Focus:</strong> Enter Hall Ticket &amp; keep screen active</div>
+                </div>
+
+                <div class="desk-url">https://component-dare-waiver-jennifer.trycloudflare.com/lab_tracker/student.php?seat_id=A2</div>
+            </div>
+            
+            <div class="qr-card">
+                <div class="card-header">
+                    <span class="lab-tag">NETWORKS LAB &bull; DESK TELEMETRY</span>
+                    <span class="seat-badge">DESK A3</span>
+                </div>
+                
+                <div class="universal-pill">
+                    ⚡ 1 QR CODE FOR BOTH WI-FI &amp; 4G/5G
+                </div>
+
+                <div class="qr-img-wrap">
+                    <img src="data:image/png;base64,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" alt="Universal QR A3">
+                </div>
+
+                <div class="instructions">
+                    <div class="step"><strong>1. Connect:</strong> Use College Wi-Fi or Mobile Data (4G/5G)</div>
+                    <div class="step"><strong>2. Scan:</strong> Scan this single QR code with camera</div>
+                    <div class="step"><strong>3. Focus:</strong> Enter Hall Ticket &amp; keep screen active</div>
+                </div>
+
+                <div class="desk-url">https://component-dare-waiver-jennifer.trycloudflare.com/lab_tracker/student.php?seat_id=A3</div>
+            </div>
+            
+            <div class="qr-card">
+                <div class="card-header">
+                    <span class="lab-tag">NETWORKS LAB &bull; DESK TELEMETRY</span>
+                    <span class="seat-badge">DESK A4</span>
+                </div>
+                
+                <div class="universal-pill">
+                    ⚡ 1 QR CODE FOR BOTH WI-FI &amp; 4G/5G
+                </div>
+
+                <div class="qr-img-wrap">
+                    <img src="data:image/png;base64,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" alt="Universal QR A4">
+                </div>
+
+                <div class="instructions">
+                    <div class="step"><strong>1. Connect:</strong> Use College Wi-Fi or Mobile Data (4G/5G)</div>
+                    <div class="step"><strong>2. Scan:</strong> Scan this single QR code with camera</div>
+                    <div class="step"><strong>3. Focus:</strong> Enter Hall Ticket &amp; keep screen active</div>
+                </div>
+
+                <div class="desk-url">https://component-dare-waiver-jennifer.trycloudflare.com/lab_tracker/student.php?seat_id=A4</div>
+            </div>
+            
+            <div class="qr-card">
+                <div class="card-header">
+                    <span class="lab-tag">NETWORKS LAB &bull; DESK TELEMETRY</span>
+                    <span class="seat-badge">DESK A5</span>
+                </div>
+                
+                <div class="universal-pill">
+                    ⚡ 1 QR CODE FOR BOTH WI-FI &amp; 4G/5G
+                </div>
+
+                <div class="qr-img-wrap">
+                    <img src="data:image/png;base64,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" alt="Universal QR A5">
+                </div>
+
+                <div class="instructions">
+                    <div class="step"><strong>1. Connect:</strong> Use College Wi-Fi or Mobile Data (4G/5G)</div>
+                    <div class="step"><strong>2. Scan:</strong> Scan this single QR code with camera</div>
+                    <div class="step"><strong>3. Focus:</strong> Enter Hall Ticket &amp; keep screen active</div>
+                </div>
+
+                <div class="desk-url">https://component-dare-waiver-jennifer.trycloudflare.com/lab_tracker/student.php?seat_id=A5</div>
+            </div>
+            
+            <div class="qr-card">
+                <div class="card-header">
+                    <span class="lab-tag">NETWORKS LAB &bull; DESK TELEMETRY</span>
+                    <span class="seat-badge">DESK A6</span>
+                </div>
+                
+                <div class="universal-pill">
+                    ⚡ 1 QR CODE FOR BOTH WI-FI &amp; 4G/5G
+                </div>
+
+                <div class="qr-img-wrap">
+                    <img src="data:image/png;base64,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" alt="Universal QR A6">
+                </div>
+
+                <div class="instructions">
+                    <div class="step"><strong>1. Connect:</strong> Use College Wi-Fi or Mobile Data (4G/5G)</div>
+                    <div class="step"><strong>2. Scan:</strong> Scan this single QR code with camera</div>
+                    <div class="step"><strong>3. Focus:</strong> Enter Hall Ticket &amp; keep screen active</div>
+                </div>
+
+                <div class="desk-url">https://component-dare-waiver-jennifer.trycloudflare.com/lab_tracker/student.php?seat_id=A6</div>
+            </div>
+            
+            <div class="qr-card">
+                <div class="card-header">
+                    <span class="lab-tag">NETWORKS LAB &bull; DESK TELEMETRY</span>
+                    <span class="seat-badge">DESK B1</span>
+                </div>
+                
+                <div class="universal-pill">
+                    ⚡ 1 QR CODE FOR BOTH WI-FI &amp; 4G/5G
+                </div>
+
+                <div class="qr-img-wrap">
+                    <img src="data:image/png;base64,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" alt="Universal QR B1">
+                </div>
+
+                <div class="instructions">
+                    <div class="step"><strong>1. Connect:</strong> Use College Wi-Fi or Mobile Data (4G/5G)</div>
+                    <div class="step"><strong>2. Scan:</strong> Scan this single QR code with camera</div>
+                    <div class="step"><strong>3. Focus:</strong> Enter Hall Ticket &amp; keep screen active</div>
+                </div>
+
+                <div class="desk-url">https://component-dare-waiver-jennifer.trycloudflare.com/lab_tracker/student.php?seat_id=B1</div>
+            </div>
+            
+            <div class="qr-card">
+                <div class="card-header">
+                    <span class="lab-tag">NETWORKS LAB &bull; DESK TELEMETRY</span>
+                    <span class="seat-badge">DESK B2</span>
+                </div>
+                
+                <div class="universal-pill">
+                    ⚡ 1 QR CODE FOR BOTH WI-FI &amp; 4G/5G
+                </div>
+
+                <div class="qr-img-wrap">
+                    <img src="data:image/png;base64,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" alt="Universal QR B2">
+                </div>
+
+                <div class="instructions">
+                    <div class="step"><strong>1. Connect:</strong> Use College Wi-Fi or Mobile Data (4G/5G)</div>
+                    <div class="step"><strong>2. Scan:</strong> Scan this single QR code with camera</div>
+                    <div class="step"><strong>3. Focus:</strong> Enter Hall Ticket &amp; keep screen active</div>
+                </div>
+
+                <div class="desk-url">https://component-dare-waiver-jennifer.trycloudflare.com/lab_tracker/student.php?seat_id=B2</div>
+            </div>
+            
+            <div class="qr-card">
+                <div class="card-header">
+                    <span class="lab-tag">NETWORKS LAB &bull; DESK TELEMETRY</span>
+                    <span class="seat-badge">DESK B3</span>
+                </div>
+                
+                <div class="universal-pill">
+                    ⚡ 1 QR CODE FOR BOTH WI-FI &amp; 4G/5G
+                </div>
+
+                <div class="qr-img-wrap">
+                    <img src="data:image/png;base64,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" alt="Universal QR B3">
+                </div>
+
+                <div class="instructions">
+                    <div class="step"><strong>1. Connect:</strong> Use College Wi-Fi or Mobile Data (4G/5G)</div>
+                    <div class="step"><strong>2. Scan:</strong> Scan this single QR code with camera</div>
+                    <div class="step"><strong>3. Focus:</strong> Enter Hall Ticket &amp; keep screen active</div>
+                </div>
+
+                <div class="desk-url">https://component-dare-waiver-jennifer.trycloudflare.com/lab_tracker/student.php?seat_id=B3</div>
+            </div>
+            
+            <div class="qr-card">
+                <div class="card-header">
+                    <span class="lab-tag">NETWORKS LAB &bull; DESK TELEMETRY</span>
+                    <span class="seat-badge">DESK B4</span>
+                </div>
+                
+                <div class="universal-pill">
+                    ⚡ 1 QR CODE FOR BOTH WI-FI &amp; 4G/5G
+                </div>
+
+                <div class="qr-img-wrap">
+                    <img src="data:image/png;base64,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" alt="Universal QR B4">
+                </div>
+
+                <div class="instructions">
+                    <div class="step"><strong>1. Connect:</strong> Use College Wi-Fi or Mobile Data (4G/5G)</div>
+                    <div class="step"><strong>2. Scan:</strong> Scan this single QR code with camera</div>
+                    <div class="step"><strong>3. Focus:</strong> Enter Hall Ticket &amp; keep screen active</div>
+                </div>
+
+                <div class="desk-url">https://component-dare-waiver-jennifer.trycloudflare.com/lab_tracker/student.php?seat_id=B4</div>
+            </div>
+            
+            <div class="qr-card">
+                <div class="card-header">
+                    <span class="lab-tag">NETWORKS LAB &bull; DESK TELEMETRY</span>
+                    <span class="seat-badge">DESK B5</span>
+                </div>
+                
+                <div class="universal-pill">
+                    ⚡ 1 QR CODE FOR BOTH WI-FI &amp; 4G/5G
+                </div>
+
+                <div class="qr-img-wrap">
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAFoCAIAAAD1h/aCAAAIi0lEQVR4nO3dsXEkyRFAUYBxBoxIH+i/KfSBIjzoEyi38C+qIqsW78nYxmAw+NEbnZH1/TzPF0Dxr/TVAMIB/BPuOIBMOIBMOIBMOIBMOIBMOIBMOIBMOIBMOIBMOIBMOIBMOIBMOIDsr/oPPv/+z9cNfv7335HX//Z9q7fXWX+uVa+n2v16Vv0ed78/n8v/Xt644wAy4QAy4QAy4QAy4QAy4QAy4QD2z3G8OW1e4M3uOYjd8xer5gJWvW+rvr6a+j3W13P738sbdxxAJhxAJhxAJhxAJhxAJhxAJhzA3BzH7XsTTpub2D1HUE3Nm0zNv0ztc/lc8vfijgPIhAPIhAPIhAPIhAPIhAPIhAM4b47jNKedc7FqXmDq55qa15gytUfjNO44gEw4gEw4gEw4gEw4gEw4gEw4gOzXzXHc8px/1XVWnTNSr//b9ob8Nu44gEw4gEw4gEw4gEw4gEw4gEw4gPPmOG7ZX/Cnnt+x6uda9X2nrrNqv8nU+T6ncccBZMIBZMIBZMIBZMIBZMIBZMIBzM1x2GswOycy9fXVaa9/6v35XL4HxB0HkAkHkAkHkAkHkAkHkAkHkAkHkH0/z/P1m5x2zsiU3XMHU3MQu/ek8H/uOIBMOIBMOIBMOIBMOIBMOIBMOID9+zhu2dew6vve/pz/tL0bq0yd23LanM7P5vmXN+44gEw4gEw4gEw4gEw4gEw4gEw4gLl9HKed3zHltD0RU+/z1DzOm982z/LZ/LlyxwFkwgFkwgFkwgFkwgFkwgFkwgHs38dR7T5HY7epPSOrrjN1fsru698yn1Ltvs6qvyN3HEAmHEAmHEAmHEAmHEAmHEAmHMB556q8ff2q5+GnPeff/Tpv+XmrVb/3qf0gn83zKfU6q77+jTsOIBMOIBMOIBMOIBMOIBMOIBMO4Lx9HLv3AkztufhTz5FZNY+z29R5JW8+m+eSKueqAMfxXxUgEw4gEw4gEw4gEw4gEw5g/xzHLXslpuYLdtu9V+LNaeeVTJ13s3v+6M3ueaLKHQeQCQeQCQeQCQeQCQeQCQeQCQeQfT/P87XC1L6JqX0cp+1HmJp/OW2eYmq/yWdobmjqc+KOA8iEA8iEA8iEA8iEA8iEA8iEA9g/xzH1vH333oHTXs8qp82hnLZv5ZZ5mTdTcyvuOIBMOIBMOIBMOIBMOIBMOIBMOIC5c1VWqc+3d89H7N77MPX8/5b3bWpuYmrfx8/QXEbljgPIhAPIhAPIhAPIhAPIhAPIhAOYO1fltHM6qlv2O0x9/Zup71vdsh/ktPNr3rjjADLhADLhADLhADLhADLhADLhAPbv4zhtj8Npz/9XXX/q+fzUHM3Uno7TztP5GTonqHLHAWTCAWTCAWTCAWTCAWTCAWTCAeyf45iad5ia75g6j+O0923V+3za65maD7plz8gbdxxAJhxAJhxAJhxAJhxAJhxAJhzA/jmO0/Y17H5eXb29nvo6d+/pOG2Pyap5kGrVnMjnsD0yu7njADLhADLhADLhADLhADLhADLhALLv53n6v/pFpuZETjtHozpt78ab036Pt8w9ueMAMuEAMuEAMuEAMuEAMuEAMuEA9u/j2H1uxdR5GavOPdl9nVX7IKrT9nfsvv7uc3B+hs7ZWcUdB5AJB5AJB5AJB5AJB5AJB5AJB7B/H8fueYrqtP0Otzy3n5qXWXUd7+fsHhZ3HEAmHEAmHEAmHEAmHEAmHEAmHMD+fRy7Te2z2D3fcdr5GqucNm9Sf95Vn7fP0Pk7lXNVgDH+qwJkwgEIB7CfOw4gEw4gEw7gvDmOqfNTVn397uu8Oe38l6k9JvX6u+d6btk7s5s7DiATDiATDiATDiATDiATDiATDmBujqM+Zz5tz8XUfMQtz+1vn4+4ZR/K57Bzi9644wAy4QAy4QAy4QAy4QAy4QAy4QD2z3Hsfm6/2y37EU57307bl7Hb1Pd9c9rflzsOIBMOIBMOIBMOIBMOIBMOIBMOIPt+nufr5vNB3kyd2zL1HP60uYPT5lBO+xzezh0HkAkHkAkHkAkHkAkHkAkHkAkHsH8fx+55gVvOlThtHmSV3XMHu89nmTrv5pbzXFa9P+44gEw4gEw4gEw4gEw4gEw4gEw4gLlzVd68PTde9Xx+956FqT0Ob3bPO7yZuv4qf+o+js/QnIg7DiATDiATDiATDiATDiATDiATDmD/HMcqU+ee7J4fuf18jdP2fezez1I/D7v3v3w2v55Vn0N3HEAmHEAmHEAmHEAmHEAmHEAmHED2/TxP+ge3zFmsej3V1Dkgu5/be5//2fuw29TfhTsOIBMOIBMOIBMOIBMOIBMOIBMO4LxzVXZf/7T9DtUtezpOmytZ9X1Xvc6fzfMyp31O3HEAmXAAmXAAmXAAmXAAmXAAmXAA++c4TttHcNpz9fr+7J4H2b3v45ZzW6Y+t5+hfSu73wd3HEAmHEAmHEAmHEAmHEAmHEAmHMD+OY43U/sCps55qde//Tr1+tWfOm/ys+j9sY8DuJ7/qgCZcACZcACZcACZcADCAVw0x3HL8/Bb9onstnt/x2n7OG6Z+7jlvBX/VQEy4QAy4QAy4QAy4QAy4QAy4QDOm+M4ze79FLuft0+dx1Gvf/s+lHr9W/aPrHr97jiATDiATDiATDiATDiATDiATDiA7NfNcew2NUdwy56Rqb0Vf+q8zM/QddxxAJlwAJlwAJlwAJlwAJlwAJlwAOfNcUyd+1BNPQ+vcxlTexxu+b3fcr7J5/Lza9xxAJlwAJlwAJlwAJlwAJlwAJlwAHNzHL9tH8SqeY3T5jt+m93vzyd+3m6Zr3HHAWTCAWTCAWTCAWTCAWTCAWTCAWTfz/P0fwX8au44gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gK/qb1ZNdrmXS4XAAAAAAElFTkSuQmCC" alt="Universal QR B5">
+                </div>
+
+                <div class="instructions">
+                    <div class="step"><strong>1. Connect:</strong> Use College Wi-Fi or Mobile Data (4G/5G)</div>
+                    <div class="step"><strong>2. Scan:</strong> Scan this single QR code with camera</div>
+                    <div class="step"><strong>3. Focus:</strong> Enter Hall Ticket &amp; keep screen active</div>
+                </div>
+
+                <div class="desk-url">https://component-dare-waiver-jennifer.trycloudflare.com/lab_tracker/student.php?seat_id=B5</div>
+            </div>
+            
+            <div class="qr-card">
+                <div class="card-header">
+                    <span class="lab-tag">NETWORKS LAB &bull; DESK TELEMETRY</span>
+                    <span class="seat-badge">DESK B6</span>
+                </div>
+                
+                <div class="universal-pill">
+                    ⚡ 1 QR CODE FOR BOTH WI-FI &amp; 4G/5G
+                </div>
+
+                <div class="qr-img-wrap">
+                    <img src="data:image/png;base64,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" alt="Universal QR B6">
+                </div>
+
+                <div class="instructions">
+                    <div class="step"><strong>1. Connect:</strong> Use College Wi-Fi or Mobile Data (4G/5G)</div>
+                    <div class="step"><strong>2. Scan:</strong> Scan this single QR code with camera</div>
+                    <div class="step"><strong>3. Focus:</strong> Enter Hall Ticket &amp; keep screen active</div>
+                </div>
+
+                <div class="desk-url">https://component-dare-waiver-jennifer.trycloudflare.com/lab_tracker/student.php?seat_id=B6</div>
+            </div>
+            
+            <div class="qr-card">
+                <div class="card-header">
+                    <span class="lab-tag">NETWORKS LAB &bull; DESK TELEMETRY</span>
+                    <span class="seat-badge">DESK C1</span>
+                </div>
+                
+                <div class="universal-pill">
+                    ⚡ 1 QR CODE FOR BOTH WI-FI &amp; 4G/5G
+                </div>
+
+                <div class="qr-img-wrap">
+                    <img src="data:image/png;base64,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" alt="Universal QR C1">
+                </div>
+
+                <div class="instructions">
+                    <div class="step"><strong>1. Connect:</strong> Use College Wi-Fi or Mobile Data (4G/5G)</div>
+                    <div class="step"><strong>2. Scan:</strong> Scan this single QR code with camera</div>
+                    <div class="step"><strong>3. Focus:</strong> Enter Hall Ticket &amp; keep screen active</div>
+                </div>
+
+                <div class="desk-url">https://component-dare-waiver-jennifer.trycloudflare.com/lab_tracker/student.php?seat_id=C1</div>
+            </div>
+            
+            <div class="qr-card">
+                <div class="card-header">
+                    <span class="lab-tag">NETWORKS LAB &bull; DESK TELEMETRY</span>
+                    <span class="seat-badge">DESK C2</span>
+                </div>
+                
+                <div class="universal-pill">
+                    ⚡ 1 QR CODE FOR BOTH WI-FI &amp; 4G/5G
+                </div>
+
+                <div class="qr-img-wrap">
+                    <img src="data:image/png;base64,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" alt="Universal QR C2">
+                </div>
+
+                <div class="instructions">
+                    <div class="step"><strong>1. Connect:</strong> Use College Wi-Fi or Mobile Data (4G/5G)</div>
+                    <div class="step"><strong>2. Scan:</strong> Scan this single QR code with camera</div>
+                    <div class="step"><strong>3. Focus:</strong> Enter Hall Ticket &amp; keep screen active</div>
+                </div>
+
+                <div class="desk-url">https://component-dare-waiver-jennifer.trycloudflare.com/lab_tracker/student.php?seat_id=C2</div>
+            </div>
+            
+            <div class="qr-card">
+                <div class="card-header">
+                    <span class="lab-tag">NETWORKS LAB &bull; DESK TELEMETRY</span>
+                    <span class="seat-badge">DESK C3</span>
+                </div>
+                
+                <div class="universal-pill">
+                    ⚡ 1 QR CODE FOR BOTH WI-FI &amp; 4G/5G
+                </div>
+
+                <div class="qr-img-wrap">
+                    <img src="data:image/png;base64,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" alt="Universal QR C3">
+                </div>
+
+                <div class="instructions">
+                    <div class="step"><strong>1. Connect:</strong> Use College Wi-Fi or Mobile Data (4G/5G)</div>
+                    <div class="step"><strong>2. Scan:</strong> Scan this single QR code with camera</div>
+                    <div class="step"><strong>3. Focus:</strong> Enter Hall Ticket &amp; keep screen active</div>
+                </div>
+
+                <div class="desk-url">https://component-dare-waiver-jennifer.trycloudflare.com/lab_tracker/student.php?seat_id=C3</div>
+            </div>
+            
+            <div class="qr-card">
+                <div class="card-header">
+                    <span class="lab-tag">NETWORKS LAB &bull; DESK TELEMETRY</span>
+                    <span class="seat-badge">DESK C4</span>
+                </div>
+                
+                <div class="universal-pill">
+                    ⚡ 1 QR CODE FOR BOTH WI-FI &amp; 4G/5G
+                </div>
+
+                <div class="qr-img-wrap">
+                    <img src="data:image/png;base64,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" alt="Universal QR C4">
+                </div>
+
+                <div class="instructions">
+                    <div class="step"><strong>1. Connect:</strong> Use College Wi-Fi or Mobile Data (4G/5G)</div>
+                    <div class="step"><strong>2. Scan:</strong> Scan this single QR code with camera</div>
+                    <div class="step"><strong>3. Focus:</strong> Enter Hall Ticket &amp; keep screen active</div>
+                </div>
+
+                <div class="desk-url">https://component-dare-waiver-jennifer.trycloudflare.com/lab_tracker/student.php?seat_id=C4</div>
+            </div>
+            
+            <div class="qr-card">
+                <div class="card-header">
+                    <span class="lab-tag">NETWORKS LAB &bull; DESK TELEMETRY</span>
+                    <span class="seat-badge">DESK C5</span>
+                </div>
+                
+                <div class="universal-pill">
+                    ⚡ 1 QR CODE FOR BOTH WI-FI &amp; 4G/5G
+                </div>
+
+                <div class="qr-img-wrap">
+                    <img src="data:image/png;base64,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" alt="Universal QR C5">
+                </div>
+
+                <div class="instructions">
+                    <div class="step"><strong>1. Connect:</strong> Use College Wi-Fi or Mobile Data (4G/5G)</div>
+                    <div class="step"><strong>2. Scan:</strong> Scan this single QR code with camera</div>
+                    <div class="step"><strong>3. Focus:</strong> Enter Hall Ticket &amp; keep screen active</div>
+                </div>
+
+                <div class="desk-url">https://component-dare-waiver-jennifer.trycloudflare.com/lab_tracker/student.php?seat_id=C5</div>
+            </div>
+            
+            <div class="qr-card">
+                <div class="card-header">
+                    <span class="lab-tag">NETWORKS LAB &bull; DESK TELEMETRY</span>
+                    <span class="seat-badge">DESK C6</span>
+                </div>
+                
+                <div class="universal-pill">
+                    ⚡ 1 QR CODE FOR BOTH WI-FI &amp; 4G/5G
+                </div>
+
+                <div class="qr-img-wrap">
+                    <img src="data:image/png;base64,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" alt="Universal QR C6">
+                </div>
+
+                <div class="instructions">
+                    <div class="step"><strong>1. Connect:</strong> Use College Wi-Fi or Mobile Data (4G/5G)</div>
+                    <div class="step"><strong>2. Scan:</strong> Scan this single QR code with camera</div>
+                    <div class="step"><strong>3. Focus:</strong> Enter Hall Ticket &amp; keep screen active</div>
+                </div>
+
+                <div class="desk-url">https://component-dare-waiver-jennifer.trycloudflare.com/lab_tracker/student.php?seat_id=C6</div>
+            </div>
+            
+            <div class="qr-card">
+                <div class="card-header">
+                    <span class="lab-tag">NETWORKS LAB &bull; DESK TELEMETRY</span>
+                    <span class="seat-badge">DESK D1</span>
+                </div>
+                
+                <div class="universal-pill">
+                    ⚡ 1 QR CODE FOR BOTH WI-FI &amp; 4G/5G
+                </div>
+
+                <div class="qr-img-wrap">
+                    <img src="data:image/png;base64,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" alt="Universal QR D1">
+                </div>
+
+                <div class="instructions">
+                    <div class="step"><strong>1. Connect:</strong> Use College Wi-Fi or Mobile Data (4G/5G)</div>
+                    <div class="step"><strong>2. Scan:</strong> Scan this single QR code with camera</div>
+                    <div class="step"><strong>3. Focus:</strong> Enter Hall Ticket &amp; keep screen active</div>
+                </div>
+
+                <div class="desk-url">https://component-dare-waiver-jennifer.trycloudflare.com/lab_tracker/student.php?seat_id=D1</div>
+            </div>
+            
+            <div class="qr-card">
+                <div class="card-header">
+                    <span class="lab-tag">NETWORKS LAB &bull; DESK TELEMETRY</span>
+                    <span class="seat-badge">DESK D2</span>
+                </div>
+                
+                <div class="universal-pill">
+                    ⚡ 1 QR CODE FOR BOTH WI-FI &amp; 4G/5G
+                </div>
+
+                <div class="qr-img-wrap">
+                    <img src="data:image/png;base64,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" alt="Universal QR D2">
+                </div>
+
+                <div class="instructions">
+                    <div class="step"><strong>1. Connect:</strong> Use College Wi-Fi or Mobile Data (4G/5G)</div>
+                    <div class="step"><strong>2. Scan:</strong> Scan this single QR code with camera</div>
+                    <div class="step"><strong>3. Focus:</strong> Enter Hall Ticket &amp; keep screen active</div>
+                </div>
+
+                <div class="desk-url">https://component-dare-waiver-jennifer.trycloudflare.com/lab_tracker/student.php?seat_id=D2</div>
+            </div>
+            
+            <div class="qr-card">
+                <div class="card-header">
+                    <span class="lab-tag">NETWORKS LAB &bull; DESK TELEMETRY</span>
+                    <span class="seat-badge">DESK D3</span>
+                </div>
+                
+                <div class="universal-pill">
+                    ⚡ 1 QR CODE FOR BOTH WI-FI &amp; 4G/5G
+                </div>
+
+                <div class="qr-img-wrap">
+                    <img src="data:image/png;base64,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" alt="Universal QR D3">
+                </div>
+
+                <div class="instructions">
+                    <div class="step"><strong>1. Connect:</strong> Use College Wi-Fi or Mobile Data (4G/5G)</div>
+                    <div class="step"><strong>2. Scan:</strong> Scan this single QR code with camera</div>
+                    <div class="step"><strong>3. Focus:</strong> Enter Hall Ticket &amp; keep screen active</div>
+                </div>
+
+                <div class="desk-url">https://component-dare-waiver-jennifer.trycloudflare.com/lab_tracker/student.php?seat_id=D3</div>
+            </div>
+            
+            <div class="qr-card">
+                <div class="card-header">
+                    <span class="lab-tag">NETWORKS LAB &bull; DESK TELEMETRY</span>
+                    <span class="seat-badge">DESK D4</span>
+                </div>
+                
+                <div class="universal-pill">
+                    ⚡ 1 QR CODE FOR BOTH WI-FI &amp; 4G/5G
+                </div>
+
+                <div class="qr-img-wrap">
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAFoCAIAAAD1h/aCAAAIYUlEQVR4nO3dMXIruRVA0S/XLICh9+D9L8V7mJA74ASOO7guoB4gnhNTTaol3YKqXwE/n8/nD0Dxr/RqAOEA/h9WHEAmHEAmHEAmHEAmHEAmHEAmHEAmHEAmHEAmHEAmHEAmHEAmHED2V/2C17//8+cG77//O/L5n963evqc9fta9Xmq3Z9n1c9x9/15Xf738sSKA8iEA8iEA8iEA8iEA8iEA8iEA9g/x/HktHmBJ7vnIHbPF6y6/qr7tur11Wk/x/dh9+fJqt8fKw4gEw4gEw4gEw4gEw4gEw4gEw5gbo7j9n0Tnkzt37F7jmBqf5CpeY3d8z7f9vdixQFkwgFkwgFkwgFkwgFkwgFkwgGcN8dxmlue51dTn+eW/UdWmZonOo0VB5AJB5AJB5AJB5AJB5AJB5AJB5B93RzHbqvO71g1LzB1/W/bN+TbWHEAmXAAmXAAmXAAmXAAmXAAmXAA581x3LJ/wW89v2PV97XqfaeuU+/n7vtz+9+LFQeQCQeQCQeQCQeQCQeQCQeQCQcwN8dhX4PZOZGp11enff6p+/O6fB8QKw4gEw4gEw4gEw4gEw4gEw4gEw4g+/l8Pn++yWnnjEzZPXcwNQexe58U/seKA8iEA8iEA8iEA8iEA8iEA8iEA9i/H8ct+zWset/bn/Oftu/GKlPntpw2p/PePP/yxIoDyIQDyIQDyIQDyIQDyIQDyIQDOO9cld3zF791nqJeZ/dz+9P2y5iaZ7ll7uO1+X2tOIBMOIBMOIBMOIBMOIBMOIBMOIC5OY4nu8/R2G1qn5FV15k6P2X39XfvJ/Jk9/u+N19n1d+RFQeQCQeQCQeQCQeQCQeQCQeQCQcwN8dRnxvfsg/FLftBnPb9VrfvD/LaPJ9Sr7Pq9U+sOIBMOIBMOIBMOIBMOIBMOIBMOIDs5/P5/Flh1XPyW84fOe1cmN1zHFPnnjz5tvtf7f57seIAMuEAMuEAMuEAMuEAMuEAMuEA5uY4fus5LKedS1KdNu/w5JZzUk7bd+O1eX7qiRUHkAkHkAkHkAkHkAkHkAkHkAkHcM9+HLfMfUztJ7LKLXMoU/MIq7wu//ma4wC2868KkAkHkAkHkAkHkAkHkAkHsH+OY+p5+2nnsJx2/shp56pM/T7cMgfxumSflCdWHEAmHEAmHEAmHEAmHEAmHEAmHED2V/2C084B2T038VvnF6bu2y1zE1P7fbyH5jIqKw4gEw4gEw4gEw4gEw4gEw4gEw5g/xzHKqedi7Hb7vmOqfNfVl1n9+tvn695D51f88SKA8iEA8iEA8iEA8iEA8iEA8iEA9g/x3HaPg67P88qtzyfn5qjOe2cnan3fR92TtATKw4gEw4gEw4gEw4gEw4gEw4gEw5gbj+O3/r8vH6e0849WXXfdu+7cft+IlN27zPyxIoDyIQDyIQDyIQDyIQDyIQDyIQDyH4+n8+fnVY9Dz/tOf/U9/tt93/K1JzIe+j1lRUHkAkHkAkHkAkHkAkHkAkHkAkHcP8cx2nnjOx+Hl7f97TzUG7Zd+PJaT/HVXbPd1hxAJlwAJlwAJlwAJlwAJlwAJlwAPvPVZk6t2LqnJHTrlPPczltX48nU/Mau3+Op+3zsooVB5AJB5AJB5AJB5AJB5AJB5AJB7B/P47Tnlffcn7Hac/tp84NWXUd93N2HxYrDiATDiATDiATDiATDiATDiATDmD/fhyrnPZ8fvc8yGnna6xy2rxJ/X5X/b69hs7fqZyrAozxrwqQCQcgHMB+VhxAJhxAJhzAeXMcp51jcvt8xNR9m9r3ZNX5O1PzIK9L5owqKw4gEw4gEw4gEw4gEw4gEw4gEw5g/7kq1WnnsNT33f35q1u+391zN7fvA3LaPjX1+lYcQCYcQCYcQCYcQCYcQCYcQCYcwNx+HL/1+fZp+y+cZmq/jN2m3veW/WisOIBMOIBMOIBMOIBMOIBMOIBMOID9+3FMzUHsfv2T0+ZQ6vWnnDaHcss+F7ew4gAy4QAy4QAy4QAy4QAy4QAy4QDm9uOYMrWPw9R5MbvnAqbOhZma66mm9n+pdt8fKw4gEw4gEw4gEw4gEw4gEw4gEw5g/xzHqufYp+2jsepz1uvvtup+7v55Tc3d3L4fx2vo98qKA8iEA8iEA8iEA8iEA8iEA8iEA7hnP47T5jXq5zltrmSV3defmptYNaeze/+X1+bPs2quxIoDyIQDyIQDyIQDyIQDyIQDyIQDyH4+n0/6glvmLFZ9nqn5gtPOYbllH4qp+zxl6u/CigPIhAPIhAPIhAPIhAPIhAPIhAM471yV3dc/bd6hmnrf6pb7PDXf8d48L3Pa74kVB5AJB5AJB5AJB5AJB5AJB5AJB7B/juO0/QhOe64+dR7KLftQnHYfdnsN7bey+z5YcQCZcACZcACZcACZcACZcACZcAD75zieTO0XcNp5H7ecI7Pqef5p+1D81vvzth8HcDv/qgCZcACZcACZcACZcADCAVw0x/HktOfhU3Mfp+1jsnv/jtP247h9n5HXYeet+FcFyIQDyIQDyIQDyIQDyIQDyIQDOG+O4zSrzkOZmoOYOo+jXv+J/TXO3H+ksuIAMuEAMuEAMuEAMuEAMuEAMuEAsq+b49ht6pyO0/b7OG3fit86L/Meuo4VB5AJB5AJB5AJB5AJB5AJB5AJB3DeHMfUuQ/V1PPw3fuD3HK+ySq3nG/yuvz8GisOIBMOIBMOIBMOIBMOIBMOIBMOYG6O49v2g1g1r3HafMe32X1/XvH37Zb5GisOIBMOIBMOIBMOIBMOIBMOIBMOIPv5fD79q4CvZsUBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIBZMIB/Kn+AXOQeQdzxe3IAAAAAElFTkSuQmCC" alt="Universal QR D4">
+                </div>
+
+                <div class="instructions">
+                    <div class="step"><strong>1. Connect:</strong> Use College Wi-Fi or Mobile Data (4G/5G)</div>
+                    <div class="step"><strong>2. Scan:</strong> Scan this single QR code with camera</div>
+                    <div class="step"><strong>3. Focus:</strong> Enter Hall Ticket &amp; keep screen active</div>
+                </div>
+
+                <div class="desk-url">https://component-dare-waiver-jennifer.trycloudflare.com/lab_tracker/student.php?seat_id=D4</div>
+            </div>
+            
+            <div class="qr-card">
+                <div class="card-header">
+                    <span class="lab-tag">NETWORKS LAB &bull; DESK TELEMETRY</span>
+                    <span class="seat-badge">DESK D5</span>
+                </div>
+                
+                <div class="universal-pill">
+                    ⚡ 1 QR CODE FOR BOTH WI-FI &amp; 4G/5G
+                </div>
+
+                <div class="qr-img-wrap">
+                    <img src="data:image/png;base64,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" alt="Universal QR D5">
+                </div>
+
+                <div class="instructions">
+                    <div class="step"><strong>1. Connect:</strong> Use College Wi-Fi or Mobile Data (4G/5G)</div>
+                    <div class="step"><strong>2. Scan:</strong> Scan this single QR code with camera</div>
+                    <div class="step"><strong>3. Focus:</strong> Enter Hall Ticket &amp; keep screen active</div>
+                </div>
+
+                <div class="desk-url">https://component-dare-waiver-jennifer.trycloudflare.com/lab_tracker/student.php?seat_id=D5</div>
+            </div>
+            
+            <div class="qr-card">
+                <div class="card-header">
+                    <span class="lab-tag">NETWORKS LAB &bull; DESK TELEMETRY</span>
+                    <span class="seat-badge">DESK D6</span>
+                </div>
+                
+                <div class="universal-pill">
+                    ⚡ 1 QR CODE FOR BOTH WI-FI &amp; 4G/5G
+                </div>
+
+                <div class="qr-img-wrap">
+                    <img src="data:image/png;base64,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" alt="Universal QR D6">
+                </div>
+
+                <div class="instructions">
+                    <div class="step"><strong>1. Connect:</strong> Use College Wi-Fi or Mobile Data (4G/5G)</div>
+                    <div class="step"><strong>2. Scan:</strong> Scan this single QR code with camera</div>
+                    <div class="step"><strong>3. Focus:</strong> Enter Hall Ticket &amp; keep screen active</div>
+                </div>
+
+                <div class="desk-url">https://component-dare-waiver-jennifer.trycloudflare.com/lab_tracker/student.php?seat_id=D6</div>
+            </div>
+            
+            <div class="qr-card">
+                <div class="card-header">
+                    <span class="lab-tag">NETWORKS LAB &bull; DESK TELEMETRY</span>
+                    <span class="seat-badge">DESK E1</span>
+                </div>
+                
+                <div class="universal-pill">
+                    ⚡ 1 QR CODE FOR BOTH WI-FI &amp; 4G/5G
+                </div>
+
+                <div class="qr-img-wrap">
+                    <img src="data:image/png;base64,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" alt="Universal QR E1">
+                </div>
+
+                <div class="instructions">
+                    <div class="step"><strong>1. Connect:</strong> Use College Wi-Fi or Mobile Data (4G/5G)</div>
+                    <div class="step"><strong>2. Scan:</strong> Scan this single QR code with camera</div>
+                    <div class="step"><strong>3. Focus:</strong> Enter Hall Ticket &amp; keep screen active</div>
+                </div>
+
+                <div class="desk-url">https://component-dare-waiver-jennifer.trycloudflare.com/lab_tracker/student.php?seat_id=E1</div>
+            </div>
+            
+            <div class="qr-card">
+                <div class="card-header">
+                    <span class="lab-tag">NETWORKS LAB &bull; DESK TELEMETRY</span>
+                    <span class="seat-badge">DESK E2</span>
+                </div>
+                
+                <div class="universal-pill">
+                    ⚡ 1 QR CODE FOR BOTH WI-FI &amp; 4G/5G
+                </div>
+
+                <div class="qr-img-wrap">
+                    <img src="data:image/png;base64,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" alt="Universal QR E2">
+                </div>
+
+                <div class="instructions">
+                    <div class="step"><strong>1. Connect:</strong> Use College Wi-Fi or Mobile Data (4G/5G)</div>
+                    <div class="step"><strong>2. Scan:</strong> Scan this single QR code with camera</div>
+                    <div class="step"><strong>3. Focus:</strong> Enter Hall Ticket &amp; keep screen active</div>
+                </div>
+
+                <div class="desk-url">https://component-dare-waiver-jennifer.trycloudflare.com/lab_tracker/student.php?seat_id=E2</div>
+            </div>
+            
+            <div class="qr-card">
+                <div class="card-header">
+                    <span class="lab-tag">NETWORKS LAB &bull; DESK TELEMETRY</span>
+                    <span class="seat-badge">DESK E3</span>
+                </div>
+                
+                <div class="universal-pill">
+                    ⚡ 1 QR CODE FOR BOTH WI-FI &amp; 4G/5G
+                </div>
+
+                <div class="qr-img-wrap">
+                    <img src="data:image/png;base64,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" alt="Universal QR E3">
+                </div>
+
+                <div class="instructions">
+                    <div class="step"><strong>1. Connect:</strong> Use College Wi-Fi or Mobile Data (4G/5G)</div>
+                    <div class="step"><strong>2. Scan:</strong> Scan this single QR code with camera</div>
+                    <div class="step"><strong>3. Focus:</strong> Enter Hall Ticket &amp; keep screen active</div>
+                </div>
+
+                <div class="desk-url">https://component-dare-waiver-jennifer.trycloudflare.com/lab_tracker/student.php?seat_id=E3</div>
+            </div>
+            
+            <div class="qr-card">
+                <div class="card-header">
+                    <span class="lab-tag">NETWORKS LAB &bull; DESK TELEMETRY</span>
+                    <span class="seat-badge">DESK E4</span>
+                </div>
+                
+                <div class="universal-pill">
+                    ⚡ 1 QR CODE FOR BOTH WI-FI &amp; 4G/5G
+                </div>
+
+                <div class="qr-img-wrap">
+                    <img src="data:image/png;base64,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" alt="Universal QR E4">
+                </div>
+
+                <div class="instructions">
+                    <div class="step"><strong>1. Connect:</strong> Use College Wi-Fi or Mobile Data (4G/5G)</div>
+                    <div class="step"><strong>2. Scan:</strong> Scan this single QR code with camera</div>
+                    <div class="step"><strong>3. Focus:</strong> Enter Hall Ticket &amp; keep screen active</div>
+                </div>
+
+                <div class="desk-url">https://component-dare-waiver-jennifer.trycloudflare.com/lab_tracker/student.php?seat_id=E4</div>
+            </div>
+            
+            <div class="qr-card">
+                <div class="card-header">
+                    <span class="lab-tag">NETWORKS LAB &bull; DESK TELEMETRY</span>
+                    <span class="seat-badge">DESK E5</span>
+                </div>
+                
+                <div class="universal-pill">
+                    ⚡ 1 QR CODE FOR BOTH WI-FI &amp; 4G/5G
+                </div>
+
+                <div class="qr-img-wrap">
+                    <img src="data:image/png;base64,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" alt="Universal QR E5">
+                </div>
+
+                <div class="instructions">
+                    <div class="step"><strong>1. Connect:</strong> Use College Wi-Fi or Mobile Data (4G/5G)</div>
+                    <div class="step"><strong>2. Scan:</strong> Scan this single QR code with camera</div>
+                    <div class="step"><strong>3. Focus:</strong> Enter Hall Ticket &amp; keep screen active</div>
+                </div>
+
+                <div class="desk-url">https://component-dare-waiver-jennifer.trycloudflare.com/lab_tracker/student.php?seat_id=E5</div>
+            </div>
+            
+            <div class="qr-card">
+                <div class="card-header">
+                    <span class="lab-tag">NETWORKS LAB &bull; DESK TELEMETRY</span>
+                    <span class="seat-badge">DESK E6</span>
+                </div>
+                
+                <div class="universal-pill">
+                    ⚡ 1 QR CODE FOR BOTH WI-FI &amp; 4G/5G
+                </div>
+
+                <div class="qr-img-wrap">
+                    <img src="data:image/png;base64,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" alt="Universal QR E6">
+                </div>
+
+                <div class="instructions">
+                    <div class="step"><strong>1. Connect:</strong> Use College Wi-Fi or Mobile Data (4G/5G)</div>
+                    <div class="step"><strong>2. Scan:</strong> Scan this single QR code with camera</div>
+                    <div class="step"><strong>3. Focus:</strong> Enter Hall Ticket &amp; keep screen active</div>
+                </div>
+
+                <div class="desk-url">https://component-dare-waiver-jennifer.trycloudflare.com/lab_tracker/student.php?seat_id=E6</div>
+            </div>
+            
+    </div>
+
+</body>
+</html>

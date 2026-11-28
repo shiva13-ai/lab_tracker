@@ -1,0 +1,18 @@
+# Executables and large binaries
+cloudflared.exe
+*.exe
+
+# Personal documents in Downloads folder
+*.pdf
+*.jpeg
+*.jpg
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Logs
+*.log
+
+# Dependencies
+node_modules/
