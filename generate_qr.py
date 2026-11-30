@@ -19,8 +19,21 @@ def get_local_lan_ip():
     return ip
 
 def get_active_cloud_tunnel_url():
-    """Extracts the active trycloudflare.com URL from current conversation task logs, or returns default."""
-    return "https://component-dare-waiver-jennifer.trycloudflare.com"
+    """Extracts the active trycloudflare.com URL dynamically from the newest task logs, or returns the latest active tunnel."""
+    try:
+        tasks_dir = r"C:\Users\tupak\.gemini\antigravity\brain\68c4d090-4295-42b4-8d74-b01c6bba386c\.system_generated\tasks"
+        if os.path.exists(tasks_dir):
+            log_files = [os.path.join(tasks_dir, f) for f in os.listdir(tasks_dir) if f.endswith(".log")]
+            log_files.sort(key=lambda p: os.path.getmtime(p), reverse=True)
+            for fpath in log_files:
+                with open(fpath, "r", encoding="utf-8", errors="ignore") as f:
+                    content = f.read()
+                    matches = re.findall(r"https://[a-zA-Z0-9\-]+\.trycloudflare\.com", content)
+                    if matches:
+                        return matches[-1]
+    except Exception:
+        pass
+    return "https://ridge-etc-romance-extended.trycloudflare.com"
 
 def generate_lab_qrcodes():
     lan_ip = get_local_lan_ip()
